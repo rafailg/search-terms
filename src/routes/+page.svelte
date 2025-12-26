@@ -4,11 +4,13 @@
 	let error = '';
 	let loading = false;
 	let copied = false;
+	let allegroUrl = '';
 
 	const handleSubmit = async () => {
 		error = '';
 		copied = false;
 		converted = '';
+		allegroUrl = '';
 
 		const cleaned = term.trim();
 		if (!cleaned) {
@@ -34,10 +36,13 @@
 			if (!converted) {
 				throw new Error('No conversion returned.');
 			}
+
+			allegroUrl = `https://allegro.pl/listing?string=${encodeURIComponent(converted)}`;
 		} catch (err) {
 			const message = err instanceof Error ? err.message : 'Unable to convert the search term.';
 			error = message;
 			converted = '';
+			allegroUrl = '';
 		} finally {
 			loading = false;
 		}
@@ -97,6 +102,16 @@
 						<button class="btn btn-success btn-sm" type="button" on:click={copyToClipboard}>
 							Copy
 						</button>
+						{#if allegroUrl}
+							<a
+								href={allegroUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="btn btn-outline btn-success btn-sm"
+							>
+								Open in Allegro
+							</a>
+						{/if}
 						{#if copied}
 							<span class="text-sm text-success">Copied!</span>
 						{/if}
